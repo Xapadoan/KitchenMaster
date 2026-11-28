@@ -13,6 +13,7 @@ import { FormField, form } from "@angular/forms/signals";
 import { MatIconModule } from "@angular/material/icon";
 import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { Router } from "@angular/router";
+import { CreateShoppingListButton } from "../../shopping-lists/components/create-shopping-list-button.component";
 import {
 	type DayMenu,
 	isKeyOfDayMenu,
@@ -23,6 +24,7 @@ import {
 import { HttpMenuRepository } from "../repositories/http-menu-repository";
 import type { IMenuRepository } from "../repositories/menu-repository.interface";
 import { RecipeIdsInput } from "./recipe-ids-input/recipe-ids-input";
+import { SelectMenuCheckbox } from "./select-week-menu-checkbox/select-week-menu-checkbox";
 
 type DayTimeMealSelection = Record<keyof DayMenu, boolean>;
 
@@ -40,6 +42,8 @@ type EditMenuModel = {
 		MatProgressSpinner,
 		MatIconModule,
 		RecipeIdsInput,
+		SelectMenuCheckbox,
+		CreateShoppingListButton,
 	],
 	template: `
 	<div>
@@ -63,92 +67,113 @@ type EditMenuModel = {
 		} @else {
 			<tr>
 				<td>
-					<input type="checkbox" id="mealMonBreakfast" [formField]="editMenuForm.selectedMeals.mon.breakfast">
-					<p>{{tmpMenuData()!.mon.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.mon.breakfast">
+						<p>{{tmpMenuData()!.mon.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealTueBreakfast" [formField]="editMenuForm.selectedMeals.tue.breakfast">
-					<p>{{tmpMenuData()!.tue.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.tue.breakfast">
+						<p>{{tmpMenuData()!.tue.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealWedBreakfast" [formField]="editMenuForm.selectedMeals.wed.breakfast">
-					<p>{{tmpMenuData()!.wed.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.wed.breakfast">
+						<p>{{tmpMenuData()!.wed.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealThuBreakfast" [formField]="editMenuForm.selectedMeals.thu.breakfast">
-					<p>{{tmpMenuData()!.thu.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.thu.breakfast">
+						<p>{{tmpMenuData()!.thu.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealFriBreakfast" [formField]="editMenuForm.selectedMeals.fri.breakfast">
-					<p>{{tmpMenuData()!.fri.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.fri.breakfast">
+						<p>{{tmpMenuData()!.fri.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealSatBreakfast" [formField]="editMenuForm.selectedMeals.sat.breakfast">
-					<p>{{tmpMenuData()!.sat.breakfast.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sat.breakfast">
+						<p>{{tmpMenuData()!.sat.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealSunBreakfast" [formField]="editMenuForm.selectedMeals.sun.breakfast">
-					<p>{{tmpMenuData()!.sun.breakfast.title}}</p>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<input type="checkbox" id="mealMonLunch" [formField]="editMenuForm.selectedMeals.mon.lunch">
-					<p>{{tmpMenuData()!.mon.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealTueLunch" [formField]="editMenuForm.selectedMeals.tue.lunch">
-					<p>{{tmpMenuData()!.tue.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealWedLunch" [formField]="editMenuForm.selectedMeals.wed.lunch">
-					<p>{{tmpMenuData()!.wed.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealThuLunch" [formField]="editMenuForm.selectedMeals.thu.lunch">
-					<p>{{tmpMenuData()!.thu.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealFriLunch" [formField]="editMenuForm.selectedMeals.fri.lunch">
-					<p>{{tmpMenuData()!.fri.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealSatLunch" [formField]="editMenuForm.selectedMeals.sat.lunch">
-					<p>{{tmpMenuData()!.sat.lunch.title}}</p>
-				</td>
-				<td>
-					<input type="checkbox" id="mealSunLunch" [formField]="editMenuForm.selectedMeals.sun.lunch">
-					<p>{{tmpMenuData()!.sun.lunch.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sun.breakfast">
+						<p>{{tmpMenuData()!.sun.breakfast.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 			</tr>
 			<tr>
 				<td>
-					<input type="checkbox" id="mealMonDinner" [formField]="editMenuForm.selectedMeals.mon.dinner">
-					<p>{{tmpMenuData()!.mon.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.mon.lunch">
+						<p>{{tmpMenuData()!.mon.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealTueDinner" [formField]="editMenuForm.selectedMeals.tue.dinner">
-					<p>{{tmpMenuData()!.tue.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.tue.lunch">
+						<p>{{tmpMenuData()!.tue.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealWedDinner" [formField]="editMenuForm.selectedMeals.wed.dinner">
-					<p>{{tmpMenuData()!.wed.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.wed.lunch">
+						<p>{{tmpMenuData()!.wed.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealThuDinner" [formField]="editMenuForm.selectedMeals.thu.dinner">
-					<p>{{tmpMenuData()!.thu.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.thu.lunch">
+						<p>{{tmpMenuData()!.thu.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealFriDinner" [formField]="editMenuForm.selectedMeals.fri.dinner">
-					<p>{{tmpMenuData()!.fri.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.fri.lunch">
+						<p>{{tmpMenuData()!.fri.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealSatDinner" [formField]="editMenuForm.selectedMeals.sat.dinner">
-					<p>{{tmpMenuData()!.sat.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sat.lunch">
+						<p>{{tmpMenuData()!.sat.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 				<td>
-					<input type="checkbox" id="mealSunDinner" [formField]="editMenuForm.selectedMeals.sun.dinner">
-					<p>{{tmpMenuData()!.sun.dinner.title}}</p>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sun.lunch">
+						<p>{{tmpMenuData()!.sun.lunch.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.mon.dinner">
+						<p>{{tmpMenuData()!.mon.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.tue.dinner">
+						<p>{{tmpMenuData()!.tue.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.wed.dinner">
+						<p>{{tmpMenuData()!.wed.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.thu.dinner">
+						<p>{{tmpMenuData()!.thu.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.fri.dinner">
+						<p>{{tmpMenuData()!.fri.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sat.dinner">
+						<p>{{tmpMenuData()!.sat.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
+				</td>
+				<td>
+					<app-menus-select-week-menu-checkbox [formField]="editMenuForm.selectedMeals.sun.dinner">
+						<p>{{tmpMenuData()!.sun.dinner.title}}</p>
+					</app-menus-select-week-menu-checkbox>
 				</td>
 			</tr>
 		}
