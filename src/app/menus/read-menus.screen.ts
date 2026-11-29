@@ -1,3 +1,4 @@
+import { CommonModule } from "@angular/common";
 import {
 	Component,
 	Inject,
@@ -10,7 +11,11 @@ import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { CreateShoppingListButton } from "../shopping-lists/components/create-shopping-list-button.component";
 import { CreateWeekMenuButton } from "./components/create-week-menu-button.component";
 import { EditWeekMenuButton } from "./components/edit-week-menu-button.component";
-import { MenusTable } from "./components/menus-table.component";
+import { Menu } from "./components/menu.component";
+import {
+	MenuCellDirective,
+	MenusTable,
+} from "./components/menus-table/menus-table";
 import type { WeekMenu } from "./interfaces/menu.interface";
 import { HttpMenuRepository } from "./repositories/http-menu-repository";
 import type { IMenuRepository } from "./repositories/menu-repository.interface";
@@ -23,6 +28,9 @@ import type { IMenuRepository } from "./repositories/menu-repository.interface";
 		MatProgressSpinner,
 		CreateWeekMenuButton,
 		EditWeekMenuButton,
+		Menu,
+		CommonModule,
+		MenuCellDirective,
 	],
 	template: `
   <header>
@@ -35,7 +43,15 @@ import type { IMenuRepository } from "./repositories/menu-repository.interface";
     } @else if (this.error()) {
     <p>Error<p>
     } @else {
-    <app-menus-table [WeekMenu]="this.weekMenu()?.data || null" />
+    <app-menus-table>
+			@for (day of this.weekMenu()!.data|keyvalue; track day.key) {
+				@for (time of day.value|keyvalue; track time.key) {
+					<ng-template [menuCell]="day.key + '-' + time.key">
+						<app-menu [params]="time.value" />
+					</ng-template>
+				}
+			}
+		</app-menus-table>
     }`,
 	styles: ``,
 })

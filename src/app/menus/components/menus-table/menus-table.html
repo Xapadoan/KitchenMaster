@@ -1,0 +1,22 @@
+<table>
+  <thead>
+    <tr>
+      <th>Lundi</th>
+      <th>Mardi</th>
+      <th>Mercredi</th>
+      <th>Jeudi</th>
+      <th>Vendredi</th>
+      <th>Samedi</th>
+      <th>Dimanche</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (time of this.timesOfDay; track $index) {
+      <tr>
+        @for (day of this.daysOfTheWeek; track $index) {
+          <td><ng-container [ngTemplateOutlet]="this.getCell(day + '-' + time)" /></td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>
