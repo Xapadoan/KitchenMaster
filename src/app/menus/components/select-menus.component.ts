@@ -13,7 +13,6 @@ import { FormField, form } from "@angular/forms/signals";
 import { MatIconModule } from "@angular/material/icon";
 import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { Router } from "@angular/router";
-import { CreateShoppingListButton } from "../../shopping-lists/components/create-shopping-list-button.component";
 import {
 	type DayMenu,
 	isKeyOfDayMenu,
@@ -43,7 +42,6 @@ type EditMenuModel = {
 		MatIconModule,
 		RecipeIdsInput,
 		SelectMenuCheckbox,
-		CreateShoppingListButton,
 	],
 	template: `
 	<div>

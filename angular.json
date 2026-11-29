@@ -47,7 +47,7 @@
 						"polyfills": ["zone.js"],
 						"tsConfig": "tsconfig.app.json",
 						"inlineStyleLanguage": "scss",
-						"assets": ["src/favicon.ico", "src/assets", "src/public"],
+						"assets": ["src/chef.ico", "src/assets", "src/public"],
 						"styles": ["src/material-theme.scss", "src/styles.css"],
 						"scripts": []
 					},
