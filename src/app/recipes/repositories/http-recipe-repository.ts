@@ -7,6 +7,11 @@ import {
 	ShpLsPrsrRecipeAdapter,
 	ShpLsPrsrRecipeValidator,
 } from "../external-apis/shplsprsr/shplsprsr-recipe";
+import {
+	ShpLsPrsrFindRecipeResponseValidator,
+	ShpLsPrsrRecipePreviewAdapter,
+	ShpLsPrsrRecipePreviewValidator,
+} from "../external-apis/shplsprsr/shplsprsr-recipe-preview";
 import type { IRecipeRepository } from "./recipes-repository.interface";
 
 @Injectable({ providedIn: "root" })
@@ -38,6 +43,32 @@ export class HttpRecipeRepository implements IRecipeRepository {
 
 		const recipe = ShpLsPrsrRecipeAdapter(result.unwrap());
 		return Result.ok(recipe);
+	}
+
+	async find() {
+		const responseBody: string = await new Promise((resolve) => {
+			this.httpClient
+				.get("http://localhost:8040/recipe", { responseType: "text" })
+				.subscribe(resolve);
+		});
+		const previewValidator = new ShpLsPrsrRecipePreviewValidator();
+		const responseValidator = new ShpLsPrsrFindRecipeResponseValidator(
+			previewValidator,
+		);
+		const validationResult = responseValidator.validate(
+			JSON.parse(responseBody),
+		);
+		if (validationResult.isErr()) {
+			return Result.err({
+				code: HttpRecipeRepositoryErrorCode.VALIDATION_ERROR,
+				error: validationResult.unwrapErr(),
+			});
+		}
+
+		const recipePreviews = validationResult
+			.unwrap()
+			.Recipes.map((p) => ShpLsPrsrRecipePreviewAdapter(p));
+		return Result.ok(recipePreviews);
 	}
 }
 

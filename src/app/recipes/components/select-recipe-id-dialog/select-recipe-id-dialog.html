@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Selectionne une recette</h2>
+<mat-dialog-content>
+  <app-recipes-preview-list [previews]="this.recipes()">
+    <ng-template #previewCell let-preview>
+      <app-menus-select-week-menu-checkbox [checked]="this.isChecked(preview)" (checkedChange)="this.onCheckedChanged(preview)">
+        {{ preview.name }}
+      </app-menus-select-week-menu-checkbox>
+    </ng-template>
+  </app-recipes-preview-list>
+  @if (this.loading()) {
+    <mat-spinner />
+  }
+</mat-dialog-content>

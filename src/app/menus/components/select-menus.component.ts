@@ -13,7 +13,6 @@ import { FormField, form } from "@angular/forms/signals";
 import { MatAnchor } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { MatFormField, MatInput, MatLabel } from "@angular/material/input";
-import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { Router } from "@angular/router";
 import {
 	type DayMenu,
@@ -32,7 +31,7 @@ type DayTimeMealSelection = Record<keyof DayMenu, boolean>;
 
 type EditMenuModel = {
 	title: string;
-	recipeIds: string[];
+	recipeIds: number[];
 	selectedMeals: Record<keyof WeekMenuData, DayTimeMealSelection>;
 };
 
@@ -141,7 +140,7 @@ export class SelectMenus implements OnChanges {
 				if (!isKeyOfDayMenu(timeOfDay)) continue;
 				if (value === true) {
 					const { recipeIds, title } = this.editMenuModel();
-					menu[dayOfWeek][timeOfDay].recipeIds = [...recipeIds];
+					menu[dayOfWeek][timeOfDay].recipeIds = recipeIds.map(String);
 					menu[dayOfWeek][timeOfDay].title = title;
 				}
 			}

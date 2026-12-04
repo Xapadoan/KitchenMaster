@@ -1,0 +1,7 @@
+<mat-grid-list cols="3" rowHeight="2:1">
+  @for (preview of this.previews; track $index;) {
+    <mat-grid-tile>
+      <ng-container [ngTemplateOutlet]="previewCell" [ngTemplateOutletContext]="{ $implicit: preview }"></ng-container>
+    </mat-grid-tile>
+  }
+</mat-grid-list>
